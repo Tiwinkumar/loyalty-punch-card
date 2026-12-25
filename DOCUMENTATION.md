@@ -13,6 +13,15 @@
 11. [Problems and fixes](#11-problems-and-fixes)
 12. [Limits and next steps](#12-limits-and-next-steps)
 
+## Current state (25 December 2026)
+
+| Part | State |
+|---|---|
+| Online database (Supabase, Mumbai, free plan) | Ready: tables, access rules and sample menu are loaded |
+| Online `admin` and `staff` logins | Not created yet. See [Online setup](#9-online-setup), steps 2 and 3. |
+| New website | On the `feat/shared-database-logins` branch, tested on the local test site |
+| Public link, https://tiwinkumar.github.io/loyalty-punch-card/ | Still shows the older demo, until the logins exist and the branch is merged into `main` |
+
 ## 1. What it does
 
 | Who | How they sign in | What they can do |
@@ -184,6 +193,12 @@ PINs and device keys are stored only as hashes, so they cannot be read back.
 
 1. In Supabase, open SQL Editor. Run `001_loyalty.sql`, then `seed.sql`.
 2. Open Authentication, Users, Add user, Create new user. Create `admin@davara.invalid` and `staff@davara.invalid`, each with its own strong password. Supabase needs an email format; `.invalid` addresses can never receive mail. On the website, type only `admin` or `staff`.
+   To check that both were saved, run this in SQL Editor. It should list two addresses:
+
+```sql
+select email from auth.users;
+```
+
 3. Give them their roles in SQL Editor:
 
 ```sql
