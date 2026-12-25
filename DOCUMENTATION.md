@@ -19,7 +19,7 @@
 |---|---|
 | Online database (Supabase, Mumbai, free plan) | Ready: tables, access rules and sample menu are loaded |
 | Online `staff` login | Created, with staff access |
-| Online `admin` login | Still to be created. See [Online setup](#9-online-setup), steps 2 and 3. |
+| Online `admin` login | Created, with owner access |
 | Public link, https://tiwinkumar.github.io/loyalty-punch-card/ | Shows the new website, connected to the online database |
 
 ## 1. What it does
