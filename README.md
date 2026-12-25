@@ -1,32 +1,54 @@
 # Loyalty punch card
 
-A demo website for food shops: digital menu and loyalty punch card. It starts with one sample shop and is structured so more shops can be added.
+A website for food shops: digital menu and loyalty punch card with a shared database. It starts with one sample shop and is built to hold many.
 
 ## Screens
 
 - **Menu**: categories, search, veg filter, prices in ₹, sold-out items
-- **My card**: join with a mobile number, see punches, show a personal QR
-- **Staff**: scan the customer's QR or type their registered mobile number, then add a punch, give the reward or undo
-- **Owner**: edit prices and items, set the reward rule, see recent activity
+- **My card**: customers join with a mobile number and a 4 digit PIN, see punches and show a personal QR
+- **Staff** (login): scan the QR or type the mobile number, add a punch, give the reward, undo today's mistakes, reset a PIN
+- **Owner** (login): menu, prices, reward rule, team and activity
 
-## Run it
+`demo.html` is the older demo. It has no database.
+
+## Files
+
+- `index.html`, `style.css`, `app.js`: the website
+- `config.js`: Supabase project URL and publishable key. Never put a secret key here.
+- `supabase/migrations`: tables, access rules and functions. `supabase/seed.sql`: sample shop
+- `tests`: database rule tests and a local test site
+
+## Test it
 
 ```bash
-python3 -m http.server 8765
+npm install
 ```
 
-Open http://localhost:8765. Live camera scanning needs `localhost` or HTTPS.
+```bash
+npm test
+```
 
-## Add a shop
+```bash
+npm run dev
+```
 
-Shop details live in the `SHOPS` object in `index.html`. The `SHOP` constant selects which one is shown.
+The last one opens a test site on http://localhost:8765 with dummy users. Its data resets on every start.
 
-## Demo limits
+## Set up a Supabase project
 
-The shop, customers and prices are made up. Data is saved only in the browser, so devices do not share it. There is no staff or owner login and no OTP check, so do not use it with real customers yet.
+1. Run the migration, then the seed, in the SQL editor.
+2. Create the logins under Authentication, Users. The username `admin` of shop `davara` is `admin@davara.invalid`.
+3. Make the first owner. Owners add staff from the Owner screen.
 
-## Planned
+```sql
+insert into app.members(user_id, shop_id, role, name)
+select id, 'davara', 'owner', 'Admin' from auth.users where email = 'admin@davara.invalid';
+```
 
-1. Online database, OTP and staff logins, table QR for the menu
-2. Reward points, birthday rewards, WhatsApp offers, reports
-3. Online ordering and payment
+4. Put the project URL and publishable key in `config.js`.
+
+A shop is a row in `app.shops`. Open another shop with `?shop=its-id`.
+
+## Not built yet
+
+SMS OTP, reward points, WhatsApp offers, online ordering and payment.

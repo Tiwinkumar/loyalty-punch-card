@@ -1,0 +1,12 @@
+{
+  "name": "loyalty-punch-card",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node tests/dev-server.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}
