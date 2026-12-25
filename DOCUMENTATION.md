@@ -18,9 +18,9 @@
 | Part | State |
 |---|---|
 | Online database (Supabase, Mumbai, free plan) | Ready: tables, access rules and sample menu are loaded |
-| Online `admin` and `staff` logins | Not created yet. See [Online setup](#9-online-setup), steps 2 and 3. |
-| New website | On the `feat/shared-database-logins` branch, tested on the local test site |
-| Public link, https://tiwinkumar.github.io/loyalty-punch-card/ | Still shows the older demo, until the logins exist and the branch is merged into `main` |
+| Online `staff` login | Created, with staff access |
+| Online `admin` login | Still to be created. See [Online setup](#9-online-setup), steps 2 and 3. |
+| Public link, https://tiwinkumar.github.io/loyalty-punch-card/ | Shows the new website, connected to the online database |
 
 ## 1. What it does
 
