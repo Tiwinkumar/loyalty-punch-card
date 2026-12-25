@@ -11,6 +11,8 @@ A website for food shops: digital menu and loyalty punch card with a shared data
 
 `demo.html` is the older demo. It has no database.
 
+Full guide with test logins: [DOCUMENTATION.md](DOCUMENTATION.md)
+
 ## Files
 
 - `index.html`, `style.css`, `app.js`: the website
