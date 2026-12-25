@@ -137,12 +137,14 @@ config.js says which project               check who is calling             neve
 |---|---|
 | `tests/db.js` | Starts the in-memory database, loads the two SQL files, adds test users and calls functions as a chosen user |
 | `tests/rules.test.js` | 8 automatic tests: access, joining, PIN lock, QR and number lookup, daily limit, reward, undo, PIN reset, owner actions |
+| `tests/setup-guide.test.js` | Runs the SQL printed in `SETUP.md` to prove the guide works |
 | `tests/dev-server.js` | The local test site, with the dummy logins and customers from section 2 |
 | `package.json` | Project name and the `npm test` and `npm run dev` commands |
 | `package-lock.json` | Exact version of the one development library, PGlite (Postgres in memory) |
 | `.gitignore` | Files Git leaves out, such as `node_modules` |
 | `README.md` | Short introduction |
 | `DOCUMENTATION.md` | This file |
+| `SETUP.md` | Step-by-step guide for someone who wants their own copy |
 
 ## 6. Database tables
 
